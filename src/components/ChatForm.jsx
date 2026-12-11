@@ -18,7 +18,7 @@ const ChatForm = ({ chatHistory, setChatHistory, generateBotResponse }) => {
       ]);
       generateBotResponse([
         ...chatHistory,
-        { role: 'user', text: userMessage },
+        { role: 'user', text: `Based on the details provided above, you are an AI assistant of the Le family, please address this query: ${userMessage}, ` },
       ]);
     }, 600);
   };

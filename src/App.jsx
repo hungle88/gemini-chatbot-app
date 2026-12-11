@@ -2,9 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import ChatbotIcon from './components/ChatbotIcon';
 import ChatForm from './components/ChatForm';
 import ChatMessage from './components/ChatMessage';
+import { chatInfo } from './chatInfo';
 
 function App() {
-  const [chatHistory, setChatHistory] = useState([]);
+  const [chatHistory, setChatHistory] = useState([{
+    hideInChat: true,
+    role: "model",
+    text: chatInfo,
+  }]);
   const [showChatbot, setShowChatbot] = useState(false);
   const chatBodyRef = useRef();
   const updateHistory = (text, isError = false) => {
@@ -63,7 +68,7 @@ function App() {
         <div className='chat-header'>
           <div className='header-info'>
             <ChatbotIcon />
-            <h2 className='logo-text'>Chatbot</h2>
+            <h2 className='logo-text'>FamilyBot</h2>
           </div>
           <button
             onClick={() => setShowChatbot((prev) => !prev)}
