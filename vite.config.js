@@ -4,11 +4,11 @@ import { defineConfig, loadEnv } from 'vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
-  const apiUrl = new URL(env.VITE_API_URL)
+  const apiUrl = env.VITE_API_URL ? new URL(env.VITE_API_URL) : null
 
   return {
     plugins: [react()],
-    server: {
+    server: apiUrl ? {
       proxy: {
         '/api/generate': {
           target: apiUrl.origin,
@@ -16,6 +16,6 @@ export default defineConfig(({ mode }) => {
           rewrite: () => `${apiUrl.pathname}${apiUrl.search}`,
         },
       },
-    },
+    } : {},
   }
 })

@@ -1,16 +1,41 @@
-# React + Vite
+# Penny
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A conversational notebook interface built as a React learning project.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive landing page and embedded chat experience
+- Accessible controls, keyboard-friendly form, and live chat updates
+- Loading, success, and error states
+- Configurable API proxy for local development
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Create a `.env` file and set `VITE_API_URL` to the API endpoint used by the
+`/api/generate` proxy:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_URL=https://your-api.example.com/generate
+```
+
+The endpoint should accept a JSON `POST` body shaped like:
+
+```json
+{
+  "contents": [
+    { "role": "user", "parts": [{ "text": "Hello" }] }
+  ]
+}
+```
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
